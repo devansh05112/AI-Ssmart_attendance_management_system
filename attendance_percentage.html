@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Attendance Percentage</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:30px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:#0d6efd;
+}
+
+.summary{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    margin:20px 0;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+    font-size:18px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+th{
+    background:#0d6efd;
+    color:white;
+    padding:12px;
+}
+
+td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+    background:#f5f5f5;
+}
+
+.progress{
+    width:100%;
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.bar{
+    height:20px;
+    background:#28a745;
+    color:white;
+    font-size:12px;
+    line-height:20px;
+    text-align:center;
+}
+
+.back{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 20px;
+    background:#0d6efd;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+}
+
+.back:hover{
+    background:#084fc7;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Student Attendance Percentage</h1>
+
+<div class="summary">
+Total Working Days:
+<b>{{ total_days }}</b>
+</div>
+
+<table>
+
+<tr>
+<th>Roll No</th>
+<th>Name</th>
+<th>Department</th>
+<th>Present Days</th>
+<th>Attendance %</th>
+</tr>
+
+{% for student in report %}
+
+<tr>
+
+<td>{{ student.roll_no }}</td>
+
+<td>{{ student.name }}</td>
+
+<td>{{ student.department }}</td>
+
+<td>{{ student.present }}</td>
+
+<td>
+
+<div class="progress">
+
+<div class="bar" style="width:{{ student.percentage }}%;">
+
+{{ student.percentage }}%
+
+</div>
+
+</div>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<a href="/dashboard" class="back">
+← Back to Dashboard
+</a>
+
+</div>
+
+</body>
+</html>

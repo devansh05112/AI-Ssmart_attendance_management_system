@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Students | AI Attendance System</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#eef2f7;
+color:#222;
+}
+
+/* Header */
+
+.header{
+
+background:#1f2937;
+
+color:white;
+
+padding:18px 35px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+
+}
+
+.header h1{
+
+font-size:28px;
+
+}
+
+.header h1 i{
+
+margin-right:10px;
+
+color:#60a5fa;
+
+}
+
+.header a{
+
+text-decoration:none;
+
+color:white;
+
+background:#2563eb;
+
+padding:10px 18px;
+
+border-radius:10px;
+
+transition:.3s;
+
+font-weight:600;
+
+}
+
+.header a:hover{
+
+background:#1d4ed8;
+
+}
+
+/* Container */
+
+.container{
+
+width:95%;
+
+max-width:1450px;
+
+margin:30px auto;
+
+}
+
+/* Cards */
+
+.cards{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+gap:20px;
+
+margin-bottom:30px;
+
+}
+
+.card{
+
+background:white;
+
+border-radius:18px;
+
+padding:25px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+transition:.3s;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.card:hover{
+
+transform:translateY(-6px);
+
+}
+
+.card i{
+
+position:absolute;
+
+right:25px;
+
+top:25px;
+
+font-size:42px;
+
+color:#dbeafe;
+
+}
+
+.card h3{
+
+color:#666;
+
+margin-bottom:12px;
+
+}
+
+.card h1{
+
+font-size:42px;
+
+color:#2563eb;
+
+}
+
+/* Search */
+
+.search-box{
+
+background:white;
+
+padding:20px;
+
+border-radius:18px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+margin-bottom:25px;
+
+display:flex;
+
+gap:15px;
+
+flex-wrap:wrap;
+
+}
+
+.search-box input{
+
+flex:1;
+
+padding:14px;
+
+border:1px solid #ddd;
+
+border-radius:10px;
+
+font-size:15px;
+
+outline:none;
+
+}
+
+.search-box button{
+
+padding:14px 24px;
+
+background:#2563eb;
+
+color:white;
+
+border:none;
+
+border-radius:10px;
+
+cursor:pointer;
+
+font-weight:600;
+
+transition:.3s;
+
+}
+
+.search-box button:hover{
+
+background:#1d4ed8;
+
+}
+
+/* Table */
+
+.table-box{
+
+background:#fff;
+
+border-radius:18px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+overflow:hidden;
+
+margin-top:25px;
+
+}
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+font-size:15px;
+
+}
+
+thead{
+
+background:linear-gradient(90deg,#2563eb,#3b82f6);
+
+color:white;
+
+}
+
+th{
+
+padding:16px;
+
+text-align:left;
+
+font-weight:600;
+
+}
+td{
+
+padding:15px;
+
+border-bottom:1px solid #ececec;
+
+vertical-align:middle;
+
+}
+
+/* Buttons */
+
+.btn{
+
+display:inline-flex;
+align-items:center;
+gap:6px;
+
+padding:8px 14px;
+
+border-radius:8px;
+
+text-decoration:none;
+
+color:white;
+
+font-size:14px;
+
+margin:2px;
+
+font-weight:500;
+
+transition:.3s;
+
+}
+
+
+
+.edit{
+background:#22c55e;
+}
+
+.face{
+background:#2563eb;
+}
+
+.delete{
+background:#ef4444;
+}
+
+.import{
+
+background:#7c3aed;
+
+color:white;
+
+padding:10px 18px;
+
+border-radius:10px;
+
+text-decoration:none;
+
+font-weight:600;
+
+transition:.3s;
+
+}
+
+.import:hover{
+
+background:#6d28d9;
+
+}
+
+.view{
+
+background:#0ea5e9;
+
+color:white;
+
+padding:8px 12px;
+
+border-radius:8px;
+
+text-decoration:none;
+
+margin-right:5px;
+
+}
+
+.view:hover{
+
+background:#0284c7;
+
+}
+
+.btn:hover{
+
+opacity:.9;
+transform:translateY(-2px);
+
+}
+/* Photo */
+
+.photo{
+
+width:55px;
+
+height:55px;
+
+border-radius:50%;
+
+object-fit:cover;
+
+border:3px solid #2563eb;
+
+}
+
+/* Buttons */
+
+tbody tr{
+
+transition:.3s;
+
+}
+
+tbody tr:hover{
+
+background:#f8fbff;
+
+transform:scale(1.003);
+
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.header{
+
+flex-direction:column;
+
+gap:15px;
+
+}
+
+.cards{
+
+grid-template-columns:1fr;
+
+}
+
+.search-box{
+
+flex-direction:column;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+<div class="header">
+
+    <h1>
+        <i class="fa-solid fa-users"></i>
+        Student Management
+    </h1>
+
+   <div>
+
+    <a href="/dashboard">
+        <i class="fa-solid fa-house"></i>
+        Dashboard
+    </a>
+
+    <a href="/register">
+        <i class="fa-solid fa-user-plus"></i>
+        Register Student
+    </a>
+
+    <a href="/import_students" class="import">
+        <i class="fa-solid fa-file-import"></i>
+        Import Excel
+    </a>
+
+</div>
+</div>
+
+<div class="container">
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+
+    {% for category, message in messages %}
+
+    <div
+    style="
+    padding:15px;
+    margin-bottom:20px;
+    border-radius:12px;
+    font-weight:600;
+
+    {% if category=='success' %}
+    background:#d1fae5;
+    color:#065f46;
+    {% elif category=='danger' %}
+    background:#fee2e2;
+    color:#991b1b;
+    {% else %}
+    background:#fef3c7;
+    color:#92400e;
+    {% endif %}
+    ">
+
+    {{ message }}
+
+    </div>
+
+    {% endfor %}
+
+{% endif %}
+{% endwith %}
+
+<div class="cards">
+
+    <div class="card">
+
+        <i class="fa-solid fa-users"></i>
+
+        <h3>Total Students</h3>
+
+        <h1>{{ students|length }}</h1>
+
+    </div>
+
+    <div class="card">
+
+        <i class="fa-solid fa-building"></i>
+
+        <h3>Departments</h3>
+
+        <h1>
+        {{ students|map(attribute='department')|unique|list|length }}
+        </h1>
+
+    </div>
+
+    <div class="card">
+
+        <i class="fa-solid fa-user-check"></i>
+
+        <h3>Registered Faces</h3>
+
+        <h1>{{ students|length }}</h1>
+
+    </div>
+
+</div>
+
+<form
+action="/students"
+method="GET"
+class="search-box">
+
+<input
+type="text"
+name="search"
+placeholder="Search student..."
+value="{{ search }}">
+
+<button type="submit">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+Search
+
+</button>
+
+</form>
+
+<div class="table-box">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Photo</th>
+
+<th>Roll No</th>
+
+<th>Name</th>
+
+<th>Course</th>
+
+<th>Year</th>
+
+<th>Department</th>
+
+<th>Email</th>
+
+<th>Phone</th>
+
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for student in students %}
+
+<tr>
+
+<td>
+
+<img
+src="{{ url_for('static', filename='faces/' ~ student.id ~ '.jpg') }}"
+class="photo"
+onerror="this.src='https://ui-avatars.com/api/?name={{ student.name }}'">
+
+</td>
+
+<td>{{ student.roll_no }}</td>
+
+<td>{{ student.name }}</td>
+
+<td>{{ student.course }}</td>
+
+<td>{{ student.year }}</td>
+
+<td>{{ student.department }}</td>
+
+<td>{{ student.email }}</td>
+
+<td>{{ student.phone }}</td>
+
+<td>
+
+<a href="/edit/{{ student.id }}" class="btn edit">
+<i class="fa-solid fa-pen"></i> Edit
+</a>
+
+
+<a href="/capture_face/{{ student.id }}" class="btn face">
+    <i class="fa-solid fa-camera"></i>
+    Face
+</a>
+
+<a href="/delete/{{ student.id }}"
+class="btn delete"
+onclick="return confirm('Delete this student?')">
+<i class="fa-solid fa-trash"></i> Delete
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+<div style="margin-top:30px;text-align:center;color:#666;">
+
+AI Attendance Management System © 2026
+
+</div>
+
+</div>
+
+<script>
+
+document.querySelectorAll(".delete").forEach(button=>{
+
+button.addEventListener("click",function(e){
+
+if(!confirm("Are you sure you want to delete this student?")){
+
+e.preventDefault();
+
+}
+
+});
+
+});
+
+</script>
+
+</body>
+
+</html>

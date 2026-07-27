@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Settings</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#eef2f7;
+}
+
+.container{
+
+width:90%;
+
+max-width:900px;
+
+margin:40px auto;
+
+background:white;
+
+padding:30px;
+
+border-radius:18px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+h1{
+
+margin-bottom:25px;
+
+color:#2563eb;
+
+}
+
+.form-group{
+
+margin-bottom:20px;
+
+}
+
+label{
+
+display:block;
+
+margin-bottom:8px;
+
+font-weight:600;
+
+}
+
+input{
+
+width:100%;
+
+padding:14px;
+
+border:1px solid #ddd;
+
+border-radius:10px;
+
+font-size:15px;
+
+}
+
+button{
+
+background:#2563eb;
+
+color:white;
+
+padding:14px 30px;
+
+border:none;
+
+border-radius:10px;
+
+font-size:16px;
+
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:#1d4ed8;
+
+}
+
+.back{
+
+display:inline-block;
+
+margin-top:20px;
+
+text-decoration:none;
+
+color:#2563eb;
+
+font-weight:600;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>
+
+<i class="fa-solid fa-gear"></i>
+
+System Settings
+
+</h1>
+
+<form method="POST" action="/save_settings">
+
+<div class="form-group">
+
+<label>College Name</label>
+
+<input
+type="text"
+name="college_name"
+value="{{ setting['college_name'] }}">
+
+</div>
+
+<div class="form-group">
+
+<label>Camera Index</label>
+
+<input
+type="number"
+name="camera_index"
+value="{{ setting['camera_index'] }}">
+
+</div>
+
+<div class="form-group">
+
+<label>Attendance Start Time</label>
+
+<input
+type="time"
+name="attendance_start"
+value="{{ setting['attendance_start'] }}">
+
+</div>
+
+<div class="form-group">
+
+<label>Attendance End Time</label>
+
+<input
+type="time"
+name="attendance_end"
+value="{{ setting['attendance_end'] }}">
+
+</div>
+
+<button type="submit">
+
+<i class="fa-solid fa-floppy-disk"></i>
+
+Save Settings
+
+</button>
+
+</form>
+
+<br>
+
+<a href="/dashboard" class="back">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back to Dashboard
+
+</a>
+
+</div>
+
+</body>
+</html>
